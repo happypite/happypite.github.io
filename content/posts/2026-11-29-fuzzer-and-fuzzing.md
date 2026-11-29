@@ -2,7 +2,6 @@
 title: "fuzzer와 fuzzing"
 category: "documentation"
 date: "2026-11-29"
-summary: "계산기 예제로 퍼징의 기본 개념과 종류를 살펴보고, AFL++와 Jackalope를 포함한 퍼저 8종을 비교합니다."
 tags: ["Fuzzing","소프트웨어 테스트"]
 status: "published"
 ---
