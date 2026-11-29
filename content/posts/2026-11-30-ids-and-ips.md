@@ -2,7 +2,6 @@
 title: "IDS와 IPS"
 category: "documentation"
 date: "2026-11-30"
-summary: "웹 계산기 예제로 IDS와 IPS의 차이, 탐지 방식, 배치와 차단 정책을 살펴봅니다."
 tags: ["IDS","IPS","네트워크 보안"]
 status: "published"
 ---
