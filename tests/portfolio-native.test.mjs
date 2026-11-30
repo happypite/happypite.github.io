@@ -30,7 +30,8 @@ test('native profile and its separate reflection show the published introduction
  assert.equal((html.match(/class="pf-experience"/g)||[]).length,3);
  assert.ok(html.includes('7개월'));
  assert.ok(html.includes('지원하게 된 이유'));
- assert.ok(html.includes('<strong>보안 컨설팅</strong>'));
+ assert.match(html,/지금은 보안 컨설팅에 관심이 있다/);
+ assert.doesNotMatch(html,/<strong>내가 더 알아보고 싶은 질문이 생기는 쪽<\/strong>/);
  assert.ok(html.includes('관심이 생긴 보안 문제를 여러 분야의 관점에서 살펴보기'));
  assert.ok(html.includes('가상의 조직을 대상으로 보안 컨설팅의 흐름 경험하기'));
  assert.ok(!html.includes('[가치관 / 선택 기준]'));
