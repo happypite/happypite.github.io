@@ -1,5 +1,4 @@
 import {scrapMetadata} from '../web/assets/scrap-model.js';
-import {portfolioDirectionArticleMarkup,portfolioDirectionPath} from '../web/assets/portfolio-native.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -68,11 +67,6 @@ export function buildPages(projectRoot=process.cwd()){
  fs.mkdirSync(output,{recursive:true});
  const frontend=fs.existsSync(path.join(root,'web/index.html'))?path.join(root,'web'):path.join(root,'dist');
  for(const name of ['index.html','assets','projects','world','about','portfolio','read','admin','.nojekyll']){const source=path.join(frontend,name);if(!fs.existsSync(source))throw Error('프런트엔드 파일을 찾을 수 없습니다: '+name);fs.cpSync(source,path.join(output,name),{recursive:true,dereference:false});}
- const directionPage=path.join(output,portfolioDirectionPath.slice(1),'index.html');
- const directionTemplate=fs.readFileSync(directionPage,'utf8');
- const articleMarker='<!-- PORTFOLIO_DIRECTION_ARTICLE -->';
- if(!directionTemplate.includes(articleMarker))throw Error('포트폴리오 상세 페이지의 본문 위치를 확인해 주세요.');
- fs.writeFileSync(directionPage,directionTemplate.replace(articleMarker,()=>portfolioDirectionArticleMarkup()));
  const posts=[];walk(path.join(root,config.contentPath),file=>{if(!file.endsWith('.md')||path.basename(file).startsWith('_'))return;const sourcePath=path.relative(root,file).replaceAll('\\','/'),post=parsePost(fs.readFileSync(file,'utf8'),sourcePath);if(post)posts.push(post);});
  posts.sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title,'ko'));
  const runtime={mode:'github-pages',repository:config.repository,branch:config.branch,contentPath:config.contentPath,siteUrl:config.siteUrl};
@@ -80,7 +74,7 @@ export function buildPages(projectRoot=process.cwd()){
  fs.writeFileSync(path.join(output,'assets/posts.json'),JSON.stringify({posts}));
  fs.writeFileSync(path.join(output,'404.html'),'<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>happypite</title><link rel="preload" href="/assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/typography.css"><body style="background:#f1f4ed;color:#36594c;display:grid;place-content:center;min-height:95vh;text-align:center"><h1>페이지를 찾을 수 없습니다.</h1><p>주소를 확인하거나 기록 목록에서 글을 찾아보세요.</p><a href="/projects/">노트 목록으로 ↗</a></body></html>');
  fs.writeFileSync(path.join(output,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+config.siteUrl+'/sitemap.xml\n');
- fs.writeFileSync(path.join(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/','/projects/','/world/','/about/',portfolioDirectionPath,'/portfolio/'].map(p=>'<url><loc>'+config.siteUrl+p+'</loc></url>').join('')+'</urlset>');
+ fs.writeFileSync(path.join(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/','/projects/','/world/','/about/','/about/direction/','/portfolio/'].map(p=>'<url><loc>'+config.siteUrl+p+'</loc></url>').join('')+'</urlset>');
  const media=exportMedia(root,output,posts),version=versionAssets(output),references=checkPages(output);return {output,posts:posts.length,references,media,version};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){const result=buildPages();console.log('GitHub Pages: '+result.output+' · '+result.posts+' posts · '+result.references+' local paths checked');}
