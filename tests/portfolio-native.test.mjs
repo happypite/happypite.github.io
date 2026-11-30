@@ -34,6 +34,7 @@ test('native profile and its separate reflection show the published introduction
  assert.ok(html.includes('관심이 생긴 보안 문제를 여러 분야의 관점에서 살펴보기'));
  assert.ok(html.includes('가상의 조직을 대상으로 보안 컨설팅의 흐름 경험하기'));
  assert.ok(!html.includes('[가치관 / 선택 기준]'));
+ assert.ok(html.includes('href="/about/direction/"'));
  assert.ok(html.includes('/about/?portfolio=reflection'));
  const reflection=portfolioMarkup(true);
  assert.ok(reflection.includes('부족한 점과 그 이유'));

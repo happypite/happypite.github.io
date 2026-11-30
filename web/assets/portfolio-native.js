@@ -74,6 +74,36 @@ function values() {
 }
 
 function experiences(){return `<section id="portfolio-experiences" class="pf-section" tabindex="-1">${head('02','경험으로 보여주는 나','<span class="pf-heading-note">배경에서 기여와 결과까지</span>')}<div class="pf-experiences">${[1,2,3].map(i=>`<details class="pf-experience"><summary><span>0${i}</span><div><h3>${i===1?'[나를 가장 잘 보여주는 활동]':'[활동 제목]'}</h3><p>[활동 기간 · 분야 · 담당 역할]</p></div><b aria-hidden="true">＋</b></summary><div class="pf-experience-body"><p>[활동을 시작한 이유와 나에게 남은 경험을 소개하는 문장]</p><dl>${prompt('배경과 목적','다룬 문제와 이 경험을 선택한 이유')}${prompt('나의 역할과 기여','직접 맡은 일과 중요한 판단')}${prompt('진행 과정','접근 방법, 시도와 검증 과정')}${prompt('결과와 근거','확인된 결과와 코드·문서·이미지·관련 글 링크')}${prompt('배움과 다음 단계','얻은 관점과 아쉬운 점, 이어갈 행동')}</dl></div></details>`).join('')}</div></section>`;}
+export const portfolioDirectionPath = '/about/direction/';
+
+export function portfolioDirectionArticleMarkup() {
+  const criteriaMarkup = criteria.map(({title, paragraphs}) => `
+    <h3>${esc(title)}</h3>${prose(paragraphs)}
+  `).join('');
+  const plansMarkup = plans.map(({title, paragraphs}) => `
+    <h3>${esc(title)}</h3>${prose(paragraphs)}
+  `).join('');
+
+  return `
+    <article class="pf-direction-article" aria-labelledby="direction-article-title">
+      <h1 id="direction-article-title">내가 중요하게 생각하는 것과 나이츠프론티어에서 해보고 싶은 일</h1>
+      <p class="pf-direction-article-author">이성민</p>
+      ${prose(introduction)}
+      <section aria-labelledby="direction-article-values">
+        <h2 id="direction-article-values">내가 중요하게 생각하는 세 가지 기준</h2>
+        ${criteriaMarkup}
+      </section>
+      <section aria-labelledby="direction-article-goals">
+        <h2 id="direction-article-goals">나이츠프론티어에 지원한 이유와 목표</h2>
+        ${prose(motivation)}${prose(goal)}
+      </section>
+      <section aria-labelledby="direction-article-experiences">
+        <h2 id="direction-article-experiences">7개월 동안 해보고 싶은 경험</h2>
+        ${plansMarkup}
+      </section>
+    </article>`;
+}
+
 function direction() {
   const experienceDetails = plans.map(({title, paragraphs}) => `
     <details><summary>${esc(title)}<span aria-hidden="true">＋</span></summary>
@@ -85,7 +115,7 @@ function direction() {
     <section id="portfolio-direction" class="pf-section" tabindex="-1">
       ${head('04', '다음으로 이어갈 것')}
       <div class="pf-direction">
-        <div class="pf-direction-title"><span>KNIGHTS FRONTIER</span><h3>나이츠프론티어와<br>함께할 7개월</h3></div>
+        <div class="pf-direction-title"><span>KNIGHTS FRONTIER</span><h3>나이츠프론티어와<br>함께할 7개월</h3><a class="pf-direction-read" href="${portfolioDirectionPath}">가치관과 나이츠프론티어 7개월 계획 읽기 <span aria-hidden="true">↗</span></a></div>
         <div>
           <dl class="pf-direction-fields">
             <div><dt>지원하게 된 이유</dt><dd>${prose(motivation)}</dd></div>
