@@ -28,9 +28,27 @@ body[data-page=about] .scene-footer{display:none}
 .pf-heading h2{font-size:25px;line-height:1.5;letter-spacing:-.55px;font-weight:550;color:#355c40;margin:0}
 .pf-heading-note{font-size:12px;color:#5f7154;text-align:right}
 .pf-values{border-top:1px solid #c5d6bb}
-.pf-values article{display:grid;grid-template-columns:22px minmax(135px,.85fr) minmax(0,1.5fr);gap:16px;padding:23px 0;border-bottom:1px solid #dae4d2;align-items:baseline}
-.pf-values article>span{font-size:12px;color:#5f7154}.pf-values h3{font-size:18px;font-weight:500;line-height:1.8;letter-spacing:-.3px;color:#527447;margin:0}
-.pf-values p{font-size:15px;line-height:1.95;margin:0;color:#5f7154}.pf-values p+p{font-size:14px;color:#5f7154;margin-top:5px}
+.pf-values article{
+  padding-block:clamp(20px,2.5vw,28px);
+  border-bottom:1px solid #dae4d2;
+}
+.pf-values h3{
+  margin:0 0 9px;
+  color:#345c3b;
+  font-size:clamp(18px,2vw,22px);
+  font-weight:600;
+  line-height:1.45;
+  letter-spacing:-.02em;
+}
+.pf-values p{
+  max-inline-size:44rem;
+  margin:0;
+  color:#445a45;
+  font-size:clamp(15px,1.3vw,16px);
+  line-height:1.85;
+}
+.pf-values h3,.pf-values p{word-break:keep-all;overflow-wrap:anywhere}
+.pf-values p+p{margin-top:.75em}
 
 .pf-experiences{border-top:1px solid #c5d6bb}
 .pf-experience{border-bottom:1px solid #d4e0ca}
@@ -88,15 +106,15 @@ body[data-page=about] .scene-footer{display:none}
 .pf-reflection>.pf-back:last-child{margin-top:35px}
 .native-portfolio-page a:focus-visible,.native-portfolio-page button:focus-visible,.native-portfolio-page select:focus-visible,.native-portfolio-page summary:focus-visible{outline:2px solid #4c7843;outline-offset:4px}
 /* The guide text is quiet; titles and ordinary reading text stay distinct. */
-.pf-profile h1,.pf-heading h2,.pf-values h3,.pf-experience h3,.pf-record h3,.pf-direction-title h3,.pf-reflection-link h3{color:#345c3b}
-.pf-intro,.pf-values p,.pf-experience-body>p,.pf-record>p,.pf-reflection-link p{color:#5f7154}
-.pf-content dd{color:#5f7154}.pf-values p+p{color:#5f7154}
-@media(max-width:1000px){.pf-sheet{padding:38px 35px 80px;gap:38px;grid-template-columns:140px minmax(0,1fr)}.pf-values article{grid-template-columns:20px minmax(0,1fr);gap:5px 13px}.pf-values article>div{grid-column:2}.pf-direction{grid-template-columns:1fr;gap:22px}.pf-direction-title h3 br{display:none}.pf-direction-title h3{font-size:23px;margin-top:8px}.pf-selects{gap:12px}.pf-record-controls{flex-wrap:wrap;gap:10px}}
-@media(max-width:700px){#about.native-portfolio-page{inset:91px 0 0;margin-top:16px}.pf-sheet{grid-template-columns:1fr;gap:30px;padding:27px 25px 65px}.pf-rail{position:static;padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:13px 20px;border-bottom:1px solid #cadcbd;padding-bottom:20px}.pf-rail-home{font-size:13px}.pf-rail-home>span{font-size:12px;letter-spacing:1px;margin-top:3px}.pf-rail nav{margin:0 0 0 auto;display:flex;flex-direction:row;gap:15px;flex-wrap:wrap}.pf-rail nav button{font-size:14px;min-height:34px;gap:5px}.pf-rail nav button>span{display:none}.pf-rail-reflection{display:none}.pf-rail>p{font-size:13px;margin:0}.pf-profile h1{font-size:36px}.pf-overline{font-size:12px;margin-bottom:20px}.pf-role{font-size:19px;margin-top:12px}.pf-intro{font-size:15px;line-height:2;margin-top:14px}.pf-intro br{display:none}.pf-now{gap:19px;padding-top:17px;margin-top:23px}.pf-content dt{font-size:12px}.pf-content dd,.pf-now>div dd{font-size:14px}.pf-section{margin-top:32px;scroll-margin-top:var(--portfolio-scroll-offset,20px)}.pf-heading{margin-bottom:17px}.pf-heading h2{font-size:23px}.pf-heading>div{gap:10px}.pf-heading>div>span{font-size:12px}.pf-heading-note{font-size:12px}.pf-values article{padding:18px 0}.pf-values h3{font-size:18px}.pf-values p{font-size:14px}.pf-values p+p{font-size:13px}.pf-experience>summary{grid-template-columns:20px minmax(0,1fr) 18px;gap:12px;padding:18px 0}.pf-experience h3{font-size:22px}.pf-experience>summary p{font-size:12px;margin-top:7px}.pf-experience-body{padding-left:32px}.pf-experience-body>p{font-size:14px}.pf-experience-body dl>div,.pf-detail-fields>div,.pf-gap-list dl>div,.pf-improvements dl>div{grid-template-columns:90px minmax(0,1fr);gap:14px}.pf-tag-filter>span{font-size:12px}.pf-record h3{font-size:22px}.pf-record>p{font-size:14px}.pf-record-meta{font-size:12px}.pf-year{grid-template-columns:42px minmax(0,1fr);gap:15px}.pf-year>h3{font-size:14px}.pf-year>div{padding-left:20px}.pf-year .pf-record:before{left:-25px}.pf-record{padding-bottom:23px}.pf-selects{gap:13px}.pf-selects select{max-width:134px;font-size:12px}.pf-selects label{font-size:12px}.pf-category-directory .about-topics{gap:0 20px}.pf-category-directory .about-topics>button{font-size:13px;gap:10px}.pf-direction{padding-top:19px;gap:20px}.pf-direction-fields>div,.pf-plans dl>div{grid-template-columns:92px minmax(0,1fr);gap:15px}.pf-direction-title h3{font-size:23px}.pf-reflection-link h3{font-size:22px}.pf-reflection-link p{font-size:14px}.pf-reflection .pf-profile h1{font-size:32px}.pf-improvements article{grid-template-columns:1fr;gap:15px}.pf-back{font-size:13px}}
+.pf-profile h1,.pf-heading h2,.pf-experience h3,.pf-record h3,.pf-direction-title h3,.pf-reflection-link h3{color:#345c3b}
+.pf-intro,.pf-experience-body>p,.pf-record>p,.pf-reflection-link p{color:#5f7154}
+.pf-content dd{color:#5f7154}
+@media(max-width:1000px){.pf-sheet{padding:38px 35px 80px;gap:38px;grid-template-columns:140px minmax(0,1fr)}.pf-direction{grid-template-columns:1fr;gap:22px}.pf-direction-title h3 br{display:none}.pf-direction-title h3{font-size:23px;margin-top:8px}.pf-selects{gap:12px}.pf-record-controls{flex-wrap:wrap;gap:10px}}
+@media(max-width:700px){#about.native-portfolio-page{inset:91px 0 0;margin-top:16px}.pf-sheet{grid-template-columns:1fr;gap:30px;padding:27px 25px 65px}.pf-rail{position:static;padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:13px 20px;border-bottom:1px solid #cadcbd;padding-bottom:20px}.pf-rail-home{font-size:13px}.pf-rail-home>span{font-size:12px;letter-spacing:1px;margin-top:3px}.pf-rail nav{margin:0 0 0 auto;display:flex;flex-direction:row;gap:15px;flex-wrap:wrap}.pf-rail nav button{font-size:14px;min-height:34px;gap:5px}.pf-rail nav button>span{display:none}.pf-rail-reflection{display:none}.pf-rail>p{font-size:13px;margin:0}.pf-profile h1{font-size:36px}.pf-overline{font-size:12px;margin-bottom:20px}.pf-role{font-size:19px;margin-top:12px}.pf-intro{font-size:15px;line-height:2;margin-top:14px}.pf-intro br{display:none}.pf-now{gap:19px;padding-top:17px;margin-top:23px}.pf-content dt{font-size:12px}.pf-content dd,.pf-now>div dd{font-size:14px}.pf-section{margin-top:32px;scroll-margin-top:var(--portfolio-scroll-offset,20px)}.pf-heading{margin-bottom:17px}.pf-heading h2{font-size:23px}.pf-heading>div{gap:10px}.pf-heading>div>span{font-size:12px}.pf-heading-note{font-size:12px}.pf-experience>summary{grid-template-columns:20px minmax(0,1fr) 18px;gap:12px;padding:18px 0}.pf-experience h3{font-size:22px}.pf-experience>summary p{font-size:12px;margin-top:7px}.pf-experience-body{padding-left:32px}.pf-experience-body>p{font-size:14px}.pf-experience-body dl>div,.pf-detail-fields>div,.pf-gap-list dl>div,.pf-improvements dl>div{grid-template-columns:90px minmax(0,1fr);gap:14px}.pf-tag-filter>span{font-size:12px}.pf-record h3{font-size:22px}.pf-record>p{font-size:14px}.pf-record-meta{font-size:12px}.pf-year{grid-template-columns:42px minmax(0,1fr);gap:15px}.pf-year>h3{font-size:14px}.pf-year>div{padding-left:20px}.pf-year .pf-record:before{left:-25px}.pf-record{padding-bottom:23px}.pf-selects{gap:13px}.pf-selects select{max-width:134px;font-size:12px}.pf-selects label{font-size:12px}.pf-category-directory .about-topics{gap:0 20px}.pf-category-directory .about-topics>button{font-size:13px;gap:10px}.pf-direction{padding-top:19px;gap:20px}.pf-direction-fields>div,.pf-plans dl>div{grid-template-columns:92px minmax(0,1fr);gap:15px}.pf-direction-title h3{font-size:23px}.pf-reflection-link h3{font-size:22px}.pf-reflection-link p{font-size:14px}.pf-reflection .pf-profile h1{font-size:32px}.pf-improvements article{grid-template-columns:1fr;gap:15px}.pf-back{font-size:13px}}
 @media(max-width:450px){.pf-sheet{padding:21px 22px 60px;gap:27px}.pf-rail{display:block;padding-bottom:11px}.pf-rail-home{display:none}.pf-rail nav{justify-content:space-between;gap:8px;margin:0}.pf-rail nav button{font-size:14px}.pf-rail:has(>p){display:flex;padding-bottom:16px}.pf-rail>p{font-size:12px}.pf-profile h1{font-size:34px}.pf-now{grid-template-columns:1fr;gap:12px}.pf-now>div{display:grid;grid-template-columns:91px minmax(0,1fr);gap:12px;align-items:baseline}.pf-now dt{margin:0}.pf-heading-note{display:none}.pf-record-controls{display:block}.pf-view-tabs{gap:19px;margin-bottom:9px}.pf-selects{justify-content:space-between}.pf-selects select{max-width:144px}.pf-tag-filter{gap:6px;padding-top:5px}.pf-tag-filter button{font-size:12px;padding:5px 9px}.pf-category-directory .about-topics{grid-template-columns:1fr}.pf-experience h3{font-size:20px}.pf-experience-body{padding-left:0}.pf-improvements dl>div{grid-template-columns:90px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#about.native-portfolio-page{scroll-behavior:auto}}
-.pf-intro,.pf-values p,.pf-experience-body>p,.pf-record>p,.pf-reflection-link p{color:#5c7350}
-.pf-content dt,.pf-content dd,.pf-now>div dd,.pf-values p+p{color:#52664c}
+.pf-intro,.pf-experience-body>p,.pf-record>p,.pf-reflection-link p{color:#5c7350}
+.pf-content dt,.pf-content dd,.pf-now>div dd{color:#52664c}
 .pf-rail nav button,.pf-record-meta,.pf-heading-note,.pf-result-count,.pf-selects label,.pf-selects select,.pf-tag-filter>span,.pf-category-directory>p{color:#53684d}
 body[data-page=about] .cursor-ring{display:none}
 @media(max-width:700px){.pf-rail{position:sticky;top:0;z-index:3;background:var(--portfolio-paper,#f1f5ed);padding-top:11px}.pf-section{scroll-margin-top:var(--portfolio-scroll-offset,83px)}}
@@ -111,7 +129,7 @@ body[data-page=about]{--portfolio-paper:#f1f5ed;background:var(--portfolio-paper
 body[data-page=about] .site-header,body[data-page=about] .fallback-scene{background:var(--portfolio-paper)}
 body[data-page=about] #experience,body[data-page=about] .grain{visibility:hidden}
 
-.pf-rail nav button{min-height:44px}.pf-selects select,.pf-tag-filter button,.pf-category-directory .about-topics>button{min-height:44px}.pf-intro,.pf-content dd,.pf-values p{overflow-wrap:anywhere}
+.pf-rail nav button{min-height:44px}.pf-selects select,.pf-tag-filter button,.pf-category-directory .about-topics>button{min-height:44px}.pf-intro,.pf-content dd{overflow-wrap:anywhere}
 
 /* The sticky offset equals its initial sheet inset, so the rail never drifts. */
 .pf-sheet{--portfolio-rail-top:48px}.pf-rail{top:var(--portfolio-rail-top)}

@@ -67,10 +67,13 @@ function profile() {
 }
 
 function values() {
-  const cards = criteria.map(({title, paragraphs}, index) => `
-    <article><span>0${index + 1}</span><h3>${esc(title)}</h3><div>${prose(paragraphs)}</div></article>
+  const items = criteria.map(({title, paragraphs}) => `
+    <article>
+      <h3>${esc(title)}</h3>
+      ${prose(paragraphs)}
+    </article>
   `).join('');
-  return `<section id="portfolio-values" class="pf-section" tabindex="-1">${head('01', '선택의 기준')}<div class="pf-values">${cards}</div></section>`;
+  return `<section id="portfolio-values" class="pf-section" tabindex="-1">${head('01', '선택의 기준')}<div class="pf-values">${items}</div></section>`;
 }
 
 function experiences(){return `<section id="portfolio-experiences" class="pf-section" tabindex="-1">${head('02','경험으로 보여주는 나','<span class="pf-heading-note">배경에서 기여와 결과까지</span>')}<div class="pf-experiences">${[1,2,3].map(i=>`<details class="pf-experience"><summary><span>0${i}</span><div><h3>${i===1?'[나를 가장 잘 보여주는 활동]':'[활동 제목]'}</h3><p>[활동 기간 · 분야 · 담당 역할]</p></div><b aria-hidden="true">＋</b></summary><div class="pf-experience-body"><p>[활동을 시작한 이유와 나에게 남은 경험을 소개하는 문장]</p><dl>${prompt('배경과 목적','다룬 문제와 이 경험을 선택한 이유')}${prompt('나의 역할과 기여','직접 맡은 일과 중요한 판단')}${prompt('진행 과정','접근 방법, 시도와 검증 과정')}${prompt('결과와 근거','확인된 결과와 코드·문서·이미지·관련 글 링크')}${prompt('배움과 다음 단계','얻은 관점과 아쉬운 점, 이어갈 행동')}</dl></div></details>`).join('')}</div></section>`;}
