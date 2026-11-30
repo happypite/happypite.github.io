@@ -58,12 +58,12 @@ const plans = [
   }
 ];
 
-function prose(paragraphs, className = '') {
-  return paragraphs.map(paragraph => `<p${className ? ` class="${className}"` : ''}>${esc(paragraph).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`).join('');
+function prose(paragraphs, {className = '', bold = true} = {}) {
+  return paragraphs.map(paragraph => `<p${className ? ` class="${className}"` : ''}>${esc(paragraph).replace(/\*\*(.+?)\*\*/g, bold ? '<strong>$1</strong>' : '$1')}</p>`).join('');
 }
 
 function profile() {
-  return `<header class="pf-profile"><p class="pf-overline">ABOUT / PORTFOLIO</p><h1>이성민</h1><p class="pf-role">관심 분야 · 컨설팅</p>${prose(introduction, 'pf-intro')}</header>`;
+  return `<header class="pf-profile"><p class="pf-overline">ABOUT / PORTFOLIO</p><h1>이성민</h1><p class="pf-role">관심 분야 · 컨설팅</p>${prose(introduction, {className:'pf-intro'})}</header>`;
 }
 
 function values() {
@@ -77,25 +77,26 @@ function experiences(){return `<section id="portfolio-experiences" class="pf-sec
 export const portfolioDirectionPath = '/about/direction/';
 
 export function portfolioDirectionArticleMarkup() {
+  const bodyText = paragraphs => prose(paragraphs, {bold:false});
   const criteriaMarkup = criteria.map(({title, paragraphs}) => `
-    <h3>${esc(title)}</h3>${prose(paragraphs)}
+    <h3>${esc(title)}</h3>${bodyText(paragraphs)}
   `).join('');
   const plansMarkup = plans.map(({title, paragraphs}) => `
-    <h3>${esc(title)}</h3>${prose(paragraphs)}
+    <h3>${esc(title)}</h3>${bodyText(paragraphs)}
   `).join('');
 
   return `
     <article class="pf-direction-article" aria-labelledby="direction-article-title">
       <h1 id="direction-article-title">내가 중요하게 생각하는 것과 나이츠프론티어에서 해보고 싶은 일</h1>
       <p class="pf-direction-article-author">이성민</p>
-      ${prose(introduction)}
+      ${bodyText(introduction)}
       <section aria-labelledby="direction-article-values">
         <h2 id="direction-article-values">내가 중요하게 생각하는 세 가지 기준</h2>
         ${criteriaMarkup}
       </section>
       <section aria-labelledby="direction-article-goals">
         <h2 id="direction-article-goals">나이츠프론티어에 지원한 이유와 목표</h2>
-        ${prose(motivation)}${prose(goal)}
+        ${bodyText(motivation)}${bodyText(goal)}
       </section>
       <section aria-labelledby="direction-article-experiences">
         <h2 id="direction-article-experiences">7개월 동안 해보고 싶은 경험</h2>
