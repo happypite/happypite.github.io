@@ -119,3 +119,8 @@ body[data-page=about] #experience,body[data-page=about] .grain{visibility:hidden
 @media(max-width:700px){.pf-sheet{--portfolio-rail-top:27px}.pf-rail{top:var(--portfolio-rail-top)}}
 @media(max-width:450px){.pf-sheet{--portfolio-rail-top:21px}}
 .pf-study-tags{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:#496b41;text-decoration:underline;text-underline-offset:4px;margin:5px 0 12px}
+
+.pf-direction-fields dd p,.pf-plan-copy p{margin:0}
+.pf-direction-fields dd p+p,.pf-plan-copy p+p{margin-top:.65em}
+.pf-plan-copy{padding:0 0 16px;font-size:15px;line-height:1.95;color:#52664c;overflow-wrap:anywhere}
+@media(max-width:700px){.pf-plan-copy{font-size:14px}}

@@ -22,16 +22,18 @@ test('native tags, category and chronological order combine without changing sou
  assert.deepEqual(selectPortfolioPosts(rows,{tag:'없는 태그'}),[]);
  assert.deepEqual(rows,[first,second]);
 });
-test('native profile and its separate reflection retain the required empty writing structure',()=>{
+test('native profile and its separate reflection show the published introduction and retain the remaining writing structure',()=>{
  const html=portfolioMarkup();
  assert.ok(html.includes('<h1>이성민</h1>'));
  assert.ok(html.includes('관심 분야 · 컨설팅'));
- assert.equal((html.match(/\[가치관 \/ 선택 기준\]/g)||[]).length,3);
+ for(const title of ['막힌 이유를 찾아 부족한 기초부터 채우기','내 흥미를 끄는가?','다른 사람에게 설명할 수 있도록 배우기'])assert.ok(html.includes(`<h3>${title}</h3>`));
  assert.equal((html.match(/class="pf-experience"/g)||[]).length,3);
  assert.ok(html.includes('7개월'));
  assert.ok(html.includes('지원하게 된 이유'));
- assert.ok(html.includes('해보고 싶은 경험 01'));
- assert.ok(html.includes('해보고 싶은 경험 02 · 선택'));
+ assert.ok(html.includes('<strong>보안 컨설팅</strong>'));
+ assert.ok(html.includes('관심이 생긴 보안 문제를 여러 분야의 관점에서 살펴보기'));
+ assert.ok(html.includes('가상의 조직을 대상으로 보안 컨설팅의 흐름 경험하기'));
+ assert.ok(!html.includes('[가치관 / 선택 기준]'));
  assert.ok(html.includes('/about/?portfolio=reflection'));
  const reflection=portfolioMarkup(true);
  assert.ok(reflection.includes('부족한 점과 그 이유'));
