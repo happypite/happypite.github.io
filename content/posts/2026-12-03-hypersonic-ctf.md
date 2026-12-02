@@ -7,7 +7,7 @@ tags: ["CTF","HyperSonic","HSPACE","암호","Python"]
 status: "published"
 ---
 
-2026년 6월 7일 HSPACE FORGE에서 열린 HyperSonic CTF에 참가했다. HSPACE가 후원하는 HyperSonic 팀이 문제를 내고 운영한 12시간 대회로, 클럽부와 일반부가 함께 열렸다. 대회 중 문제 화면과 분석 메모를 노션에 남겼고, 그중 풀이 코드까지 남은 퀴즈 문제를 중심으로 정리했다. [대회 공식 안내](https://forge.hspace.io/competitions/69fd525e6cb856b6837dacba)
+2026년 6월 7일 HSPACE FORGE에서 열린 HyperSonic CTF에 6명이서 참가했다.
 
 | 문제 | 분야 | 남긴 기록 |
 | --- | --- | --- |
