@@ -21,22 +21,36 @@ status: "published"
 
 ## 시나리오
 
-다섯 가지 업무 상황과 세 가지 메일 유형을 조합해 15가지를 설계했다. 공공시설 업무를 가정한 실행파일 첨부와 PDF 첨부를 최종 시연했다.
+다섯 가지 업무 상황과 세 가지 메일 유형을 조합해 15가지를 설계했다.
 
 ![훈련 조합 15가지와 최종 시연 2가지.](/media/projects/ikeeper/training-scenario-matrix.webp)
 
+### 대표 시나리오 · 공공시설 업무 메일
+
+중간 시험에서는 공공시설 정보를 확인해 달라는 업무 메일을 가정했다. 수신자가 점검할 행동은 발신자 주소와 요청이 평소 연락과 일치하는지 살피고, 메일 속 링크 대신 기존 업무 경로에서 요청을 확인하는 것이다.
+
+시험 메일이 수신함에 도착했을 때 GoPhish 대시보드에는 발송 1건, 열람 0건이 표시됐다.
+
+![시험 메일의 발송 대시보드와 수신함.](/media/projects/ikeeper/training-dashboard-evidence.webp?v=3)
+
+수신함에서 시험 메일을 연 뒤 대시보드의 열람 수가 1건으로 바뀌었다.
+
+![시험 메일 열람 후 GoPhish 대시보드. 발송 1건, 열람 1건.](/media/projects/ikeeper/training-dashboard-opened.webp)
+
+## 최종 시연
+
+완료 세미나에서는 같은 공공시설 업무 상황에서 첨부 유형 두 가지를 비교했다.
+
 | 시연 유형 | 로컬에서 확인한 결과 | 훈련에서 점검할 행동 |
 | --- | --- | --- |
-| 실행파일 첨부 | 첨부 실행 후 테스트 파일이 실습 환경의 별도 서버로 전송됐다. | 예상하지 않은 첨부는 실행 전에 담당자에게 확인한다. |
+| 실행파일 첨부 | 테스트 파일이 실습 환경의 별도 서버로 전송됐다. | 예상하지 않은 첨부는 실행 전에 담당자에게 확인한다. |
 | PDF 첨부 | 문서 속 링크가 모의 로그인 화면으로 연결됐다. | 로그인이 필요하면 평소 쓰던 접속 경로로 확인한다. |
 
-## 실습 환경과 수신 확인
+## 실습 환경
 
-VMware에서 GoPhish로 훈련을 운영하고, Windows의 hMailServer와 Thunderbird로 시험 메일을 받았다. 중간 시험에서는 수신함 도착과 운영 화면의 열람 상태를 확인했다.
+VMware에서 GoPhish로 훈련을 운영하고, Windows의 hMailServer와 Thunderbird로 시험 메일을 받았다.
 
 ![GoPhish 운영 환경과 hMailServer·Thunderbird 수신 환경.](/media/projects/ikeeper/training-lab-setup.webp)
-
-![시험 메일 한 건의 발송 대시보드와 수신함.](/media/projects/ikeeper/training-dashboard-evidence.webp?v=3)
 
 ## 산출물
 
