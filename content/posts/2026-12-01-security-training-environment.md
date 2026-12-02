@@ -13,13 +13,13 @@ status: "published"
 
 2014년 한국수력원자력 피싱 메일 사건을 계기로 주제를 정했다. 시험 메일 발송부터 훈련 담당자의 결과 확인과 보안 관리자 보고까지 흐름을 설계했다.
 
-![훈련 메일 발송부터 결과 확인과 보고까지. (시작 세미나 5쪽)](/media/projects/ikeeper/training-workflow-original.webp)
+![훈련 메일 발송부터 결과 확인과 보고까지.](/media/projects/ikeeper/training-workflow-original.webp)
 
 ## 시나리오
 
 다섯 가지 업무 상황과 세 가지 메일 유형을 조합해 15가지를 설계했다. 공공시설 업무를 가정한 실행파일 첨부와 PDF 첨부를 최종 시연했다.
 
-![훈련 조합 15가지와 최종 시연 2가지. (완료 세미나 11·13~19쪽)](/media/projects/ikeeper/training-scenario-matrix.webp)
+![훈련 조합 15가지와 최종 시연 2가지.](/media/projects/ikeeper/training-scenario-matrix.webp)
 
 | 시연 유형 | 로컬에서 확인한 결과 | 훈련에서 점검할 행동 |
 | --- | --- | --- |
@@ -30,9 +30,9 @@ status: "published"
 
 VMware에서 GoPhish로 훈련을 운영하고, Windows의 hMailServer와 Thunderbird로 시험 메일을 받았다. 중간 시험에서는 수신함 도착과 운영 화면의 열람 상태를 확인했다.
 
-![GoPhish 운영 환경과 hMailServer·Thunderbird 수신 환경. (완료 세미나 12·14쪽)](/media/projects/ikeeper/training-lab-setup.webp)
+![GoPhish 운영 환경과 hMailServer·Thunderbird 수신 환경.](/media/projects/ikeeper/training-lab-setup.webp)
 
-![시험 메일 한 건의 발송 대시보드와 수신함. (중간 세미나 15쪽)](/media/projects/ikeeper/training-dashboard-evidence.webp?v=2)
+![시험 메일 한 건의 발송 대시보드와 수신함.](/media/projects/ikeeper/training-dashboard-evidence.webp?v=3)
 
 ## 산출물
 

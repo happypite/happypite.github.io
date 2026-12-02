@@ -15,7 +15,7 @@ status: "published"
 
 v3에서는 감정과 거래 버튼이 흩어져 있었다. v4에서는 측정 메모, 근거 카드, 매입 계산기를 작업대에 모았다. 잘못 놓은 카드는 기존 가격을 바꾸지 않게 했고, 물건을 바꾸면 이전 측정값이 따라오지 않도록 했다. v4.1에는 픽셀 아이콘 71개와 비트맵 글꼴 두 종류를 적용했다.
 
-![회중시계 감정 작업대. (기획서 8쪽)](/media/projects/game/golmok-workbench.webp)
+![회중시계 감정 작업대.](/media/projects/game/golmok-workbench.webp)
 
 React와 TypeScript로 화면을 만들고, 감정·흥정·정산·저장 규칙을 화면 코드에서 분리했다. Vite로 개발하고, Bun과 Python으로 글꼴까지 포함한 단일 HTML을 만들었다.
 
@@ -25,7 +25,7 @@ v4.2에서는 정산액을 한 번 계산해 견적, 납부 가능 여부, 실�
 
 로직 검사 93개, 결함 재현 검사 54개, Playwright 검사 39개를 통과했다. v4.2.1에서는 거리 알림 높이를 줄이고 브라우저 검사에 높이 확인을 추가했다.
 
-![v4.2.1에서 아침 알림 높이를 줄인 거리 화면. (기획서 8쪽)](/media/projects/game/golmok-street-notice-after.webp)
+![v4.2.1에서 아침 알림 높이를 줄인 거리 화면.](/media/projects/game/golmok-street-notice-after.webp)
 
 자동 플레이에서 숙련 봇은 8판 모두 빚을 갚았고, 초보 봇은 8판 모두 압류나 파산으로 끝났다. 초보 플레이어를 대상으로 한 난이도 검증과 화면 코드 전체 타입 검사는 남았다. v4.2.1 소스, 테스트, 단일 HTML 배포본을 남겼다.
 
