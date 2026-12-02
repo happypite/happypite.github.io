@@ -21,21 +21,22 @@ status: "published"
 
 ## 시나리오
 
-다섯 가지 업무 상황과 세 가지 메일 유형을 조합해 15가지를 설계했다.
+다섯 가지 업무 상황에 실행파일 첨부, PDF 첨부, 웹페이지 링크를 조합해 15가지를 설계했다.
 
-![훈련 조합 15가지와 최종 시연 2가지.](/media/projects/ikeeper/training-scenario-matrix.webp)
+| 업무 상황 | 진행 범위 |
+| --- | --- |
+| 공공시설 업무 | 링크는 중간 시험, 실행파일과 PDF는 최종 시연 |
+| 대학·연구실, 지자체, 기업, 결제 서비스 | 세 가지 유형 설계 |
 
 ### 대표 시나리오 · 공공시설 업무 메일
 
 중간 시험에서는 공공시설 정보를 확인해 달라는 업무 메일을 가정했다. 수신자가 점검할 행동은 발신자 주소와 요청이 평소 연락과 일치하는지 살피고, 메일 속 링크 대신 기존 업무 경로에서 요청을 확인하는 것이다.
 
-시험 메일이 수신함에 도착했을 때 GoPhish 대시보드에는 발송 1건, 열람 0건이 표시됐다.
+![시험 메일이 도착한 수신함.](/media/projects/ikeeper/training-inbox-source.webp)
 
-![시험 메일의 발송 대시보드와 수신함.](/media/projects/ikeeper/training-dashboard-evidence.webp?v=3)
+시험 메일을 열자 GoPhish의 열람 수가 0건에서 1건으로 바뀌었다.
 
-수신함에서 시험 메일을 연 뒤 대시보드의 열람 수가 1건으로 바뀌었다.
-
-![시험 메일 열람 후 GoPhish 대시보드. 발송 1건, 열람 1건.](/media/projects/ikeeper/training-dashboard-opened.webp)
+![GoPhish 대시보드의 열람 전(왼쪽)과 후(오른쪽).](/media/projects/ikeeper/training-dashboard-comparison.webp)
 
 ## 최종 시연
 
@@ -48,9 +49,7 @@ status: "published"
 
 ## 실습 환경
 
-VMware에서 GoPhish로 훈련을 운영하고, Windows의 hMailServer와 Thunderbird로 시험 메일을 받았다.
-
-![GoPhish 운영 환경과 hMailServer·Thunderbird 수신 환경.](/media/projects/ikeeper/training-lab-setup.webp)
+VMware Workstation 17 Pro의 Kali Linux에서 GoPhish를 운영했다. Windows 11 Pro의 hMailServer와 Thunderbird로 시험 메일을 받았다.
 
 ## 산출물
 
