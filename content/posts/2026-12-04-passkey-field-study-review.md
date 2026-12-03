@@ -4,7 +4,7 @@ category: "research"
 date: "2026-12-04"
 summary: "IEEE S&P 2026에 실린 패스키 현장 연구를 읽었다. 의료 예약 서비스 가입자 5,057명이 패스키와 비밀번호+2FA 중 하나를 골랐다. 첫 등록은 패스키가 56%로 불리했지만 반복 로그인에서는 83%로 앞섰고, 플랫폼 간 동기화는 44%만 성공했다."
 tags: ["논문 리뷰", "IEEE S&P", "패스키", "FIDO2", "WebAuthn", "인증", "Usable Security"]
-status: "draft"
+status: "published"
 ---
 
 Tobias Reittinger와 Günther Pernul(University of Regensburg)의 No Password, No Problem? A Large-Scale Field Study of Passkey Adoption and Usage를 읽었다. IEEE Symposium on Security and Privacy 2026에 실린 논문이다.
