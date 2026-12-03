@@ -1,12 +1,3 @@
----
-title: "회고"
-category: "ctf-wargame"
-date: "2026-12-03"
-summary: "워게임, 대회, 프로젝트, 컨퍼런스 글을 다시 읽고 아쉬웠던 부분과 앞으로 할 일을 적었다."
-tags: ["회고","CTF","Wargame","Dreamhack","팀 프로젝트"]
-status: "published"
----
-
 2025년 5월 Dreamhack에서 cookie와 xss-1을 푼 뒤로 쓴 글들을 다시 읽었다. 대회와 워게임, 2025년 2학기부터 한 프로젝트, 다녀온 컨퍼런스까지 아쉬웠던 부분마다 앞으로 어떻게 할지 같이 적어 둔다.
 
 대회와 워게임

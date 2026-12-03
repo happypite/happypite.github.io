@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cleanPortfolioTag,portfolioPosts,portfolioTags,selectPortfolioPosts,portfolioMarkup,portfolioReadingSection,NativePortfolio} from '../web/assets/portfolio-native.js';
+import fs from 'node:fs';
+import {cleanPortfolioTag,portfolioPosts,portfolioTags,selectPortfolioPosts,portfolioMarkup,portfolioReadingSection,reflectionHTML,NativePortfolio} from '../web/assets/portfolio-native.js';
 
 const topics=[{id:'development',name:'개발'},{id:'research',name:'논문/컨퍼런스'}];
 const first={id:'first',status:'published',category:'development',date:'2026-11-10',title:'가나다',tags:[' #2026 ','2026','실습']};
@@ -38,11 +39,13 @@ test('native profile and its separate reflection show the published introduction
  assert.ok(html.includes('href="/about/direction/"'));
  assert.ok(html.includes('/about/?portfolio=reflection'));
  const reflection=portfolioMarkup(true);
- assert.ok(reflection.includes('부족한 점과 그 이유'));
- assert.ok(reflection.includes('근거가 된 활동과 상황'));
- assert.ok(reflection.includes('실행할 방법'));
- assert.ok(reflection.includes('시기 / 빈도'));
- assert.ok(reflection.includes('확인할 변화'));
+ assert.ok(reflection.includes('<h1>회고</h1>'));
+ assert.ok(reflection.includes('class="pf-reflection-body markdown-body"'));
+ assert.ok(!reflection.includes('[지금까지의 경험에서'));
+ const body=reflectionHTML(fs.readFileSync(new URL('../web/about/reflection.md',import.meta.url),'utf8'));
+ for(const heading of ['Dreamhack 웹 워게임','HyperSonic CTF','피싱 메일 모의훈련 환경','MCPol','한눈에 보기'])assert.ok(body.includes(heading));
+ assert.ok(body.includes('지키지 못한 무료 배포'));
+ assert.doesNotMatch(body,/<strong>/);
  for(const word of ['미션','산출물','수행 과정'])assert.ok(!html.includes(word)&&!reflection.includes(word));
 });
 test('reading position follows section boundaries, upward scrolling, resized content and the end of a short last section',()=>{
