@@ -54,6 +54,16 @@ body.article-view .site-header{height:var(--article-header-height);background:#f
 .article-view .reader-toc nav{margin:0 0 8px;padding:4px 0 4px 16px;border-left:1px solid #d5dfd1}
 .article-view .note-reader .markdown-body{word-break:keep-all;overflow-wrap:anywhere}
 .article-view .note-reader .markdown-body h2{padding-bottom:0;border-bottom:0}
+/* 대목차와 중목차가 크기·굵기·색으로 확실히 구분되게 한다. */
+/* 글 제목 > 대목차 > 중목차 > 본문 순서가 모든 화면 폭에서 유지되게 한다. */
+.article-view .note-reader .markdown-body h2{font-size:1.5em;line-height:1.4;letter-spacing:-.02em;margin:2.2em 0 .7em}
+.article-view .note-reader .markdown-body h2::before{content:"";display:block;width:32px;height:3px;margin-bottom:.6em;border-radius:2px;background:#759c73}
+.article-view .note-reader .markdown-body h3{font-size:1.12em;line-height:1.5;letter-spacing:-.01em;font-weight:650;color:#3d6a4c;margin:1.9em 0 .55em}
+.article-view .note-reader .markdown-body h2+h3{margin-top:1.1em}
+/* 표 글자가 본문보다 지나치게 작아지지 않게 한다. */
+.article-view .note-reader .markdown-body .markdown-table{font-size:1em}
+.article-view .note-reader .markdown-body .markdown-table table{font-size:.9em;line-height:1.65}
+.article-view .note-reader .markdown-body li+li{margin-top:.45em}
 
 @media(max-width:700px){
   body.article-view{--article-header-height:62px}
@@ -69,6 +79,8 @@ body.article-view .site-header{height:var(--article-header-height);background:#f
     line-height:1.8;
   }
   .article-view .markdown-table :is(th,td){padding:10px 12px}
+  .article-view .note-reader .markdown-body h2{font-size:1.35em;margin-top:2em}
+  .article-view .note-reader .markdown-body h3{font-size:1.08em}
 }
 
 .article-view #detail{--reader-progress-height:28px}
